@@ -1,0 +1,29 @@
+{
+    "files.encoding": "utf8",
+    
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [
+        "lib/slf4j-api-2.0.9.jar",
+        "lib/slf4j-simple-2.0.9.jar",
+        "lib/sqlite-jdbc-*.jar"
+    ],
+    
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    
+    "editor.formatOnSave": false,
+    
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    
+    "files.exclude": {
+        "**/.git": true,
+        "**/bin": true,
+        "**/*.class": true,
+        "**/*.db": true
+    },
+    
+    "java.debug.settings.console": "integratedTerminal",
+    "java.debug.settings.hotCodeReplace": "auto",
+    "java.configuration.updateBuildConfiguration": "automatic"
+}
