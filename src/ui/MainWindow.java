@@ -33,6 +33,12 @@ public class MainWindow extends JFrame {
     private static final String FACADE_PANEL = "FACADE_PANEL";
     private static final String PROXY_PANEL = "PROXY_PANEL";
     private static final String ADAPTER_PANEL = "ADAPTER_PANEL";
+    // Поведенческие паттерны
+    private static final String STRATEGY_PANEL = "STRATEGY_PANEL";
+    private static final String OBSERVER_PANEL = "OBSERVER_PANEL";
+    private static final String COMMAND_PANEL = "COMMAND_PANEL";
+    private static final String TEMPLATE_PANEL = "TEMPLATE_PANEL";
+    private static final String STATE_PANEL = "STATE_PANEL";
 
     // Цвета
     private static final Color BG_DARK = new Color(15, 23, 42);
@@ -108,6 +114,13 @@ public class MainWindow extends JFrame {
         mainContentPanel.add(new FacadePanel(), FACADE_PANEL);
         mainContentPanel.add(new ProxyPanel(), PROXY_PANEL);
         mainContentPanel.add(new AdapterPanel(), ADAPTER_PANEL);
+
+        // Добавляем панели поведенческих паттернов
+        mainContentPanel.add(new StrategyPanel(() -> showPanel(MAIN_MENU)), STRATEGY_PANEL);
+        mainContentPanel.add(new ObserverPanel(() -> showPanel(MAIN_MENU)), OBSERVER_PANEL);
+        mainContentPanel.add(new CommandPanel(() -> showPanel(MAIN_MENU)), COMMAND_PANEL);
+        mainContentPanel.add(new TemplatePanel(() -> showPanel(MAIN_MENU)), TEMPLATE_PANEL);
+        mainContentPanel.add(new StatePanel(() -> showPanel(MAIN_MENU)), STATE_PANEL);
 
         add(mainContentPanel);
         
@@ -202,26 +215,44 @@ public class MainWindow extends JFrame {
         header.add(Box.createVerticalStrut(10));
         header.add(subtitle);
         
-        JPanel cards = new JPanel(new GridLayout(3, 3, 20, 20));
+        // Меняем с 3x3 на 5x3 для 14 карточек (+ 1 пустая)
+        JPanel cards = new JPanel(new GridLayout(5, 3, 20, 20));
         cards.setOpaque(false);
         cards.setBorder(new EmptyBorder(30, 0, 30, 0));
         
+        // === ПОРОЖДАЮЩИЕ ПАТТЕРНЫ ===
         cards.add(createCard("🏗️", "Создать тренировку", "Builder Pattern", ACCENT_BLUE, e -> showPanel(WORKOUT_BUILDER)));
         cards.add(createCard("📚", "Библиотека упражнений", "Factory Method", ACCENT_GREEN, e -> showPanel(EXERCISE_LIBRARY)));
         cards.add(createCard("📊", "История тренировок", "Singleton", ACCENT_ORANGE, e -> showPanel(WORKOUT_HISTORY)));
-        cards.add(createCard("🔄", "Шаблоны тренировок", "Prototype", ACCENT_PURPLE, e -> showPanel(PROTOTYPE_PANEL)));
-        // ===== СТРУКТУРНЫЕ ПАТТЕРНЫ =====
-    cards.add(createCard("🎨", "Decorator", "Динамически добавляет поведение", ACCENT_BLUE, e -> showPanel(DECORATOR_PANEL)));
-
-    cards.add(createCard("📚", "Composite", "Дерево: курс → недели → тренировки", ACCENT_PURPLE, e -> showPanel(COMPOSITE_PANEL)));
-
-    cards.add(createCard("🧙", "Facade", "Программа одной кнопкой", ACCENT_ORANGE, e -> showPanel(FACADE_PANEL)));
-
-    cards.add(createCard("🔒", "Proxy", "Контроль доступа Premium", ACCENT_PINK, e -> showPanel(PROXY_PANEL)));
-
-    cards.add(createCard("🔄", "Adapter", "Импорт CSV / JSON / FitBit", ACCENT_CYAN, e -> showPanel(ADAPTER_PANEL)));
         
-    JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
+        cards.add(createCard("🔄", "Шаблоны тренировок", "Prototype", ACCENT_PURPLE, e -> showPanel(PROTOTYPE_PANEL)));
+        
+        // === СТРУКТУРНЫЕ ПАТТЕРНЫ ===
+        cards.add(createCard("🎨", "Decorator", "Динамически добавляет поведение", ACCENT_BLUE, e -> showPanel(DECORATOR_PANEL)));
+        cards.add(createCard("📚", "Composite", "Дерево: курс → недели → тренировки", ACCENT_PURPLE, e -> showPanel(COMPOSITE_PANEL)));
+        
+        cards.add(createCard("🧙", "Facade", "Программа одной кнопкой", ACCENT_ORANGE, e -> showPanel(FACADE_PANEL)));
+        cards.add(createCard("🔒", "Proxy", "Контроль доступа Premium", ACCENT_PINK, e -> showPanel(PROXY_PANEL)));
+        cards.add(createCard("🔄", "Adapter", "Импорт CSV / JSON / FitBit", ACCENT_CYAN, e -> showPanel(ADAPTER_PANEL)));
+        
+        // === ПОВЕДЕНЧЕСКИЕ ПАТТЕРНЫ ===
+        cards.add(createCard("🎯", "Strategy", "Алгоритмы тренировок", new Color(20, 184, 166), e -> showPanel(STRATEGY_PANEL)));
+        cards.add(createCard("🔔", "Observer", "Система уведомлений", new Color(234, 179, 8), e -> showPanel(OBSERVER_PANEL)));
+        cards.add(createCard("⚡", "Command", "История с Undo/Redo", new Color(99, 102, 241), e -> showPanel(COMMAND_PANEL)));
+        
+        cards.add(createCard("📋", "Template Method", "Шаблоны тренировок", new Color(244, 63, 94), e -> showPanel(TEMPLATE_PANEL)));
+        cards.add(createCard("🎭", "State", "Уровень пользователя", new Color(132, 204, 22), e -> showPanel(STATE_PANEL)));
+        
+        // ✅ ДОБАВЛЯЕМ СКРОЛЛИНГ!
+        JScrollPane scrollPane = new JScrollPane(cards);
+        scrollPane.setBorder(null);
+        scrollPane.setOpaque(false);
+        scrollPane.getViewport().setOpaque(false);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
         footer.setOpaque(false);
         
         JButton statsBtn = createWhiteButton("📈 Статистика");
@@ -233,7 +264,7 @@ public class MainWindow extends JFrame {
         footer.add(aboutBtn);
         
         panel.add(header, BorderLayout.NORTH);
-        panel.add(cards, BorderLayout.CENTER);
+        panel.add(scrollPane, BorderLayout.CENTER);  // ← ИЗМЕНЕНО! Теперь scrollPane вместо cards
         panel.add(footer, BorderLayout.SOUTH);
         
         return panel;

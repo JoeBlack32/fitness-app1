@@ -370,3 +370,239 @@ fitness-app
 └─ UI_UPGRADE_INFO.md
 
 ```
+```
+fitness-app
+├─ ADVANCED_BUILDER_V4.md
+├─ ARCHITECTURE.md
+├─ bin
+│  ├─ adapter
+│  │  ├─ CSVWorkoutAdapter.class
+│  │  ├─ FitBitAdapter.class
+│  │  ├─ JSONWorkoutAdapter.class
+│  │  └─ WorkoutImporter.class
+│  ├─ builder
+│  │  └─ WorkoutBuilder.class
+│  ├─ command
+│  │  ├─ AddExerciseCommand.class
+│  │  ├─ CommandHistory$1.class
+│  │  ├─ CommandHistory.class
+│  │  ├─ RemoveExerciseCommand.class
+│  │  ├─ WorkoutCommand.class
+│  │  └─ WorkoutEditor.class
+│  ├─ composite
+│  │  ├─ MonthlyCourse.class
+│  │  ├─ WeeklyProgram.class
+│  │  ├─ WorkoutItem.class
+│  │  └─ WorkoutProgramComponent.class
+│  ├─ database
+│  │  └─ WorkoutDatabase.class
+│  ├─ decorator
+│  │  ├─ BasicWorkout.class
+│  │  ├─ CooldownDecorator.class
+│  │  ├─ MusicDecorator.class
+│  │  ├─ PremiumDecorator.class
+│  │  ├─ WarmupDecorator.class
+│  │  ├─ WorkoutComponent.class
+│  │  └─ WorkoutDecorator.class
+│  ├─ facade
+│  │  └─ WorkoutProgramFacade.class
+│  ├─ factory
+│  │  └─ ExerciseFactory.class
+│  ├─ Main.class
+│  ├─ model
+│  │  ├─ AbstractExercise.class
+│  │  ├─ CardioExercise.class
+│  │  ├─ Exercise.class
+│  │  ├─ ExerciseType.class
+│  │  ├─ MuscleGroup.class
+│  │  ├─ StrengthExercise.class
+│  │  ├─ Workout.class
+│  │  ├─ WorkoutGoal.class
+│  │  └─ YogaExercise.class
+│  ├─ observer
+│  │  ├─ AchievementNotifier.class
+│  │  ├─ MotivationMessenger.class
+│  │  ├─ ProgressEvent.class
+│  │  ├─ ProgressObserver.class
+│  │  ├─ ProgressTracker.class
+│  │  ├─ StatisticsUpdater.class
+│  │  └─ WorkoutLogger.class
+│  ├─ proxy
+│  │  ├─ ExerciseProxy.class
+│  │  ├─ PremiumExercise.class
+│  │  └─ RealPremiumExercise.class
+│  ├─ state
+│  │  ├─ AdvancedState.class
+│  │  ├─ BeginnerState.class
+│  │  ├─ IntermediateState.class
+│  │  ├─ UserProfile.class
+│  │  └─ UserState.class
+│  ├─ strategy
+│  │  ├─ EnduranceStrategy.class
+│  │  ├─ FlexibilityStrategy.class
+│  │  ├─ MuscleGainStrategy.class
+│  │  ├─ WeightLossStrategy.class
+│  │  ├─ WorkoutPlanner.class
+│  │  └─ WorkoutStrategy.class
+│  ├─ template
+│  │  ├─ EveningWorkout.class
+│  │  ├─ IntensiveWorkout.class
+│  │  ├─ MorningWorkout.class
+│  │  ├─ RecoveryWorkout.class
+│  │  └─ WorkoutTemplate.class
+│  └─ ui
+│     ├─ AdapterPanel$1.class
+│     ├─ AdapterPanel$2.class
+│     ├─ AdapterPanel.class
+│     ├─ CommandPanel$1.class
+│     ├─ CommandPanel$2.class
+│     ├─ CommandPanel.class
+│     ├─ CompositePanel$1.class
+│     ├─ CompositePanel$2.class
+│     ├─ CompositePanel.class
+│     ├─ DecoratorPanel$1.class
+│     ├─ DecoratorPanel$2.class
+│     ├─ DecoratorPanel.class
+│     ├─ ExerciseLibraryWindow$GradientPanel.class
+│     ├─ ExerciseLibraryWindow.class
+│     ├─ FacadePanel$1.class
+│     ├─ FacadePanel$2.class
+│     ├─ FacadePanel.class
+│     ├─ MainWindow$1.class
+│     ├─ MainWindow$2.class
+│     ├─ MainWindow$3.class
+│     ├─ MainWindow$4.class
+│     ├─ MainWindow$GradientPanel.class
+│     ├─ MainWindow.class
+│     ├─ ObserverPanel$1.class
+│     ├─ ObserverPanel$2.class
+│     ├─ ObserverPanel.class
+│     ├─ PrototypeWindow.class
+│     ├─ ProxyPanel$1.class
+│     ├─ ProxyPanel$2.class
+│     ├─ ProxyPanel.class
+│     ├─ StatePanel$1.class
+│     ├─ StatePanel$2.class
+│     ├─ StatePanel.class
+│     ├─ StrategyPanel$1.class
+│     ├─ StrategyPanel$2.class
+│     ├─ StrategyPanel.class
+│     ├─ TemplatePanel$1.class
+│     ├─ TemplatePanel$2.class
+│     ├─ TemplatePanel.class
+│     ├─ WorkoutBuilderWindow$1.class
+│     ├─ WorkoutBuilderWindow$GradientPanel.class
+│     ├─ WorkoutBuilderWindow.class
+│     └─ WorkoutHistoryWindow.class
+├─ DEFENSE_CHEATSHEET.md
+├─ DOWNLOAD_CORRECT_LIBRARIES.md
+├─ fitness_app.db
+├─ FITNESS_APP_INTEGRATION_GUIDE.md
+├─ javafiles.txt
+├─ lib
+│  ├─ slf4j-api-2.0.9.jar
+│  ├─ slf4j-simple-2.0.9.jar
+│  └─ sqlite-jdbc-3.44.1.0.jar
+├─ PATTERNS_EXPLANATION.md
+├─ PROJECT_SUMMARY.md
+├─ README.md
+├─ README_START_HERE.md
+├─ run.bat
+├─ setup-and-run.ps1
+├─ SETUP_GUIDE.md
+├─ SINGLE_PAGE_APP_V3.md
+├─ src
+│  ├─ adapter
+│  │  ├─ CSVWorkoutAdapter.java
+│  │  ├─ FitBitAdapter.java
+│  │  ├─ JSONWorkoutAdapter.java
+│  │  └─ WorkoutImporter.java
+│  ├─ builder
+│  │  └─ WorkoutBuilder.java
+│  ├─ command
+│  │  ├─ AddExerciseCommand.java
+│  │  ├─ CommandHistory.java
+│  │  ├─ RemoveExerciseCommand.java
+│  │  ├─ WorkoutCommand.java
+│  │  └─ WorkoutEditor.java
+│  ├─ composite
+│  │  ├─ MonthlyCourse.java
+│  │  ├─ WeeklyProgram.java
+│  │  ├─ WorkoutItem.java
+│  │  └─ WorkoutProgramComponent.java
+│  ├─ database
+│  │  └─ WorkoutDatabase.java
+│  ├─ decorator
+│  │  ├─ BasicWorkout.java
+│  │  ├─ CooldownDecorator.java
+│  │  ├─ MusicDecorator.java
+│  │  ├─ PremiumDecorator.java
+│  │  ├─ WarmupDecorator.java
+│  │  ├─ WorkoutComponent.java
+│  │  └─ WorkoutDecorator.java
+│  ├─ facade
+│  │  └─ WorkoutProgramFacade.java
+│  ├─ factory
+│  │  └─ ExerciseFactory.java
+│  ├─ Main.java
+│  ├─ model
+│  │  ├─ AbstractExercise.java
+│  │  ├─ CardioExercise.java
+│  │  ├─ Exercise.java
+│  │  ├─ ExerciseType.java
+│  │  ├─ MuscleGroup.java
+│  │  ├─ StrengthExercise.java
+│  │  ├─ Workout.java
+│  │  ├─ WorkoutGoal.java
+│  │  └─ YogaExercise.java
+│  ├─ observer
+│  │  ├─ AchievementNotifier.java
+│  │  ├─ MotivationMessenger.java
+│  │  ├─ ProgressEvent.java
+│  │  ├─ ProgressObserver.java
+│  │  ├─ ProgressTracker.java
+│  │  ├─ StatisticsUpdater.java
+│  │  └─ WorkoutLogger.java
+│  ├─ proxy
+│  │  ├─ ExerciseProxy.java
+│  │  ├─ PremiumExercise.java
+│  │  └─ RealPremiumExercise.java
+│  ├─ state
+│  │  ├─ AdvancedState.java
+│  │  ├─ BeginnerState.java
+│  │  ├─ IntermediateState.java
+│  │  ├─ UserProfile.java
+│  │  └─ UserState.java
+│  ├─ strategy
+│  │  ├─ EnduranceStrategy.java
+│  │  ├─ FlexibilityStrategy.java
+│  │  ├─ MuscleGainStrategy.java
+│  │  ├─ WeightLossStrategy.java
+│  │  ├─ WorkoutPlanner.java
+│  │  └─ WorkoutStrategy.java
+│  ├─ template
+│  │  ├─ EveningWorkout.java
+│  │  ├─ IntensiveWorkout.java
+│  │  ├─ MorningWorkout.java
+│  │  ├─ RecoveryWorkout.java
+│  │  └─ WorkoutTemplate.java
+│  └─ ui
+│     ├─ AdapterPanel.java
+│     ├─ CommandPanel.java
+│     ├─ CompositePanel.java
+│     ├─ DecoratorPanel.java
+│     ├─ ExerciseLibraryWindow.java
+│     ├─ FacadePanel.java
+│     ├─ MainWindow.java
+│     ├─ ObserverPanel.java
+│     ├─ PrototypeWindow.java
+│     ├─ ProxyPanel.java
+│     ├─ StatePanel.java
+│     ├─ StrategyPanel.java
+│     ├─ TemplatePanel.java
+│     ├─ WorkoutBuilderWindow.java
+│     └─ WorkoutHistoryWindow.java
+├─ STRUCTURAL_PATTERNS_DEFENSE_GUIDE.md
+└─ UI_UPGRADE_INFO.md
+
+```
